@@ -13,4 +13,8 @@ export class UsuarioAdapter {
   async listar(): Promise<UsuarioModel[]> {
     return await this.repository.usuarioList();
   }
+
+  async usuarioId(id: number) {
+  return this.listar.find((item: any) => item.id === id);
+}
 }

@@ -8,7 +8,8 @@ interface UsuariosContextType {
   usuarios: UsuarioModel[];
   loading: boolean;
   saveUsuario: (usuario: UsuarioModel) => void;
-  eliminarUsuario: (id: number) => void
+  eliminarUsuario: (id: number) => void;
+  usuario: UsuarioModel | null;
 }
 
 // Creamos el Context
@@ -28,6 +29,9 @@ export function UsuarioContextProvider(props: Props) {
 
 
  const [usuarios, setUsuarios] = useState<UsuarioModel[]>([]);
+
+const [usuario, setUsuario] = useState<UsuarioModel | null>(null);
+  
   const [loading, setLoading] = useState(true);
 
  useEffect(() => {
@@ -47,6 +51,25 @@ export function UsuarioContextProvider(props: Props) {
 
   }, []);
 
+
+useEffect(() => {
+
+    const carga = async () => {
+      try {
+        const data1 = await usuarioAdapter.usuarioId(1);
+        setUsuario(data1);
+      } catch (error) {
+        console.error("Error al cargar usuarios:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    carga();
+
+  }, []);
+
+  
   function saveUsuario(usuario: UsuarioModel) {
     setUsuarios( [...usuarios,  usuario])
   }
@@ -57,7 +80,7 @@ export function UsuarioContextProvider(props: Props) {
   }
 
   return (
-    <UsuarioContext.Provider value={{ usuarios: usuarios, loading : loading, saveUsuario: saveUsuario, eliminarUsuario: eliminarUsuario }}>
+    <UsuarioContext.Provider value={{ usuarios: usuarios, loading : loading, saveUsuario: saveUsuario, eliminarUsuario: eliminarUsuario, usuario: usuario }}>
       {children}
     </UsuarioContext.Provider>
   );

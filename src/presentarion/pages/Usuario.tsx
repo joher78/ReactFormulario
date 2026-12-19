@@ -1,5 +1,5 @@
 
-import useUsers from "../hooks/useUsers.ts";
+import useUsers from "../hooks/useUsers";
 
 
 
