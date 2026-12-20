@@ -1,9 +1,12 @@
 
 import useUsers from "../hooks/useUsers";
 
+interface Props {
+  // Define your props here
+ 
+}
 
-
-const Usuario = () => {
+const Usuario = ({}: Props) => {
   const { usuarios, eliminarUsuario } = useUsers();
   return (
   <div className="container table-responsive">
@@ -27,8 +30,8 @@ const Usuario = () => {
 
         <tbody>
           {usuarios.map((usuario) => (
-            <tr key={usuario.id}>
-              <td>{usuario.id}</td>
+            <tr key={usuario.numeroDocumento}>
+              <td>{usuario.numeroDocumento}</td>
               <td>{usuario.primerNombre}</td>
               <td>{usuario.segundoNombre}</td>
               <td>{usuario.primerApellido}</td>
@@ -38,12 +41,13 @@ const Usuario = () => {
               <td>{usuario.gradoEstudio}</td>
               <td>{usuario.telefono}</td>
               <td>
-                <a className="btn btn-danger" onClick={()=> eliminarUsuario(usuario.id)} >eliminar</a>
+                <a className="btn btn-danger" onClick={()=> eliminarUsuario(usuario.numeroDocumento)} >eliminar</a>
               </td>
             </tr>
           ))}
         </tbody>
       </table>
+     
     </div>
   );
 };

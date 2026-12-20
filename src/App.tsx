@@ -1,14 +1,13 @@
 import './App.css'
 import { UsuarioContextProvider } from './presentarion/context/UsuarioContext'
-import Usuario from './presentarion/pages/Usuario'
-import UserForm from './presentarion/pages/UserForm'
+import StepGeneral from './presentarion/pages/steps/StepGeneral'
+import RouterApp from './presentarion/routers/RouterApp'
 
 function App() {
  
   return (
     <UsuarioContextProvider>
-      <Usuario></Usuario>
-      <UserForm></UserForm>
+      <RouterApp></RouterApp>
     </UsuarioContextProvider>
   
   )

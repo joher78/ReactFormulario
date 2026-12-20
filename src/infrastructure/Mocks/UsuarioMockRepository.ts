@@ -6,7 +6,8 @@ export class UsuariosMockRepository {
   async usuarioList (): Promise <UsuarioModel[]>  {
  return [
   {
-    id: 1,
+   
+    numeroDocumento: "10000001",
     primerNombre: 'Carlos',
     segundoNombre: 'Andrés',
     primerApellido: 'Gómez',
@@ -17,7 +18,8 @@ export class UsuariosMockRepository {
     telefono: '3001234567'
   },
   {
-    id: 2,
+    
+     numeroDocumento: "10000002",
     primerNombre: 'María',
     segundoNombre: 'Fernanda',
     primerApellido: 'López',
@@ -28,7 +30,8 @@ export class UsuariosMockRepository {
     telefono: '3109876543'
   },
   {
-    id: 3,
+   
+     numeroDocumento: "10000003",
     primerNombre: 'Juan',
     segundoNombre: 'David',
     primerApellido: 'Pérez',
@@ -39,7 +42,8 @@ export class UsuariosMockRepository {
     telefono: '3154567890'
   },
   {
-    id: 4,
+    
+     numeroDocumento: "10000004",
     primerNombre: 'Laura',
     segundoNombre: 'Isabel',
     primerApellido: 'Torres',
@@ -51,4 +55,13 @@ export class UsuariosMockRepository {
   }
 ];
   }
+
+ async usuarioId(id: string): Promise<UsuarioModel | undefined> {
+  const usuarios = await this.usuarioList();
+
+  return usuarios.find((item: UsuarioModel) => item.numeroDocumento === id);
+ }
+
+
+
 }

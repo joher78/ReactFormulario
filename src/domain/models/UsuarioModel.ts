@@ -1,5 +1,5 @@
 export interface UsuarioModel{
-  id: number,
+  numeroDocumento : string,
   primerNombre: string,
   segundoNombre: string,
   primerApellido:string,
@@ -8,4 +8,12 @@ export interface UsuarioModel{
   estadoCivil:string,
   gradoEstudio:string,
   telefono:string
+}
+
+export interface DireccionModel{
+  id : number,
+  direccion: string,
+  barrio: string,
+  municipio:string,
+  pais:string,
 }
