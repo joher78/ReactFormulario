@@ -11,10 +11,12 @@ export class UsuarioAdapter {
   }
 
   async listar(): Promise<UsuarioModel[]> {
-    return await this.repository.usuarioList();
-  }
+  return await this.repository.usuarioList();
+}
 
-  async usuarioId(id: number) {
-  return this.listar.find((item: any) => item.id === id);
+async usuarioId(id: number): Promise<UsuarioModel | undefined> {
+  const usuarios = await this.listar();
+
+  return usuarios.find((item: UsuarioModel) => item.id === id);
 }
 }
